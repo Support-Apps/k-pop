@@ -24,7 +24,7 @@ body{font-family:'Heebo',sans-serif;background:var(--cream);min-height:100vh;col
 .blob img{width:100%;height:100%;object-fit:cover;opacity:0.4;}
 .blob-1{width:300px;height:300px;background:rgba(177,156,217,0.15);top:-40px;right:-40px;animation:blobFloat1 8s ease-in-out infinite;}
 .blob-2{width:240px;height:240px;background:rgba(232,160,191,0.15);bottom:8%;left:-30px;animation:blobFloat2 10s ease-in-out infinite;}
-.blob-3{width:260px;height:260px;background:rgba(212,175,55,0.12);top:38%;right:-30px;animation:blobFloat3 9s ease-in-out infinite;}
+.blob-3{width:260px;height:260px;background:rgba(212,175,55,0.12);top:65%;right:-30px;animation:blobFloat3 9s ease-in-out infinite;}
 @keyframes blobFloat1{0%,100%{transform:translate(0,0);}50%{transform:translate(-15px,20px);}}
 @keyframes blobFloat2{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,-15px);}}
 @keyframes blobFloat3{0%,100%{transform:translate(0,0);}50%{transform:translate(-10px,-20px);}}
@@ -62,15 +62,16 @@ body{font-family:'Heebo',sans-serif;background:var(--cream);min-height:100vh;col
 .btn-action:disabled{opacity:0.5;cursor:not-allowed;}
 .btn-secondary{background:transparent;color:var(--text-mid);border:1.5px solid var(--text-light);padding:11px 26px;border-radius:30px;font-family:'Heebo';font-weight:500;font-size:14px;cursor:pointer;transition:all 0.3s;letter-spacing:0.5px;}
 .btn-secondary:hover{border-color:var(--charcoal);color:var(--charcoal);}
-
 /* ===== KARAOKE ===== */
 .song-list{display:grid;gap:10px;}
-.song-card{background:var(--white);border:1px solid rgba(200,180,170,0.25);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.3s;text-decoration:none;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+.song-card{background:var(--white);border:1px solid rgba(200,180,170,0.25);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.3s;text-decoration:none;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.02);flex-wrap:wrap;}
 .song-card:hover{border-color:var(--rose);transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,160,191,0.12);}
 .song-icon{font-size:1.8em;flex-shrink:0;}
 .song-info h3{color:var(--charcoal);font-size:14px;margin-bottom:3px;font-weight:600;}
 .song-info p{color:var(--text-light);font-size:12px;font-style:italic;}
 .song-link{color:var(--gold-text);font-size:11px;font-weight:500;margin-top:4px;display:inline-block;letter-spacing:0.5px;text-transform:uppercase;}
+.lyrics-box{width:100%;margin-top:12px;padding:12px 16px;background:rgba(232,160,191,0.08);border-radius:12px;border:1px solid rgba(232,160,191,0.2);}
+.lyrics-box p{font-size:13px;line-height:1.8;color:var(--text-mid,#6A5A5A);text-align:center;font-style:italic;}
 
 .video-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:1000;justify-content:center;align-items:center;padding:20px;}
 .video-modal.show{display:flex;}
@@ -190,17 +191,24 @@ body{font-family:'Heebo',sans-serif;background:var(--cream);min-height:100vh;col
 <!-- ===== KARAOKE ===== -->
 <div class="section active" id="sec-karaoke">
   <h2 class="section-title">קריוקי K-Pop</h2>
-  <div class="section-subtitle">לחצי על שיר כדי לצפות ולשיר!</div>
+  <div class="section-subtitle">לחצי על שיר כדי לצפות ולשיר</div>
   <div class="section-divider"></div>
   <div class="song-list">
-    <div class="song-card" onclick="playSong('Iqo4Cz5gQOs','cupid')"><div class="song-icon">💖</div><div class="song-info"><h3>Cupid - FIFTY FIFTY</h3><p>I'm feeling like I'm a Cupid ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
-    <div class="song-card" onclick="playSong('UOxkGD8qRB4','hylt')"><div class="song-icon">🖤</div><div class="song-info"><h3>How You Like That - BLACKPINK</h3><p>Look at you, now look at me ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
-    <div class="song-card" onclick="playSong('IHNzOHi8sJs','dynamite')"><div class="song-icon">🧨</div><div class="song-info"><h3>Dynamite - BTS</h3><p>Cause I'm in the stars tonight ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
-    <div class="song-card" onclick="playSong('gdZLi9oWNZg','gangnam')"><div class="song-icon">🕺</div><div class="song-info"><h3>Gangnam Style - PSY</h3><p>Oppan Gangnam Style ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
-    <div class="song-card" onclick="playSong('sVTy_wmn5SU','omg')"><div class="song-icon">✨</div><div class="song-info"><h3>OMG - NewJeans</h3><p>Oh my god, oh my god ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
-    <div class="song-card" onclick="playSong('pBuZEGYXA6E','flower')"><div class="song-icon">🌸</div><div class="song-info"><h3>Flower - JISOO</h3><p>Like a flower ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
-    <div class="song-card" onclick="playSong('pyf8cbqyfPs','antifragile')"><div class="song-icon">🔥</div><div class="song-info"><h3>ANTIFRAGILE - LE SSERAFIM</h3><p>Anti-ti-ti-fragile ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
-    <div class="song-card" onclick="playSong('ArmDp-zijuc','supershy')"><div class="song-icon">😊</div><div class="song-info"><h3>Super Shy - NewJeans</h3><p>I'm super shy, super shy ♪</p><span class="song-link">▶ שירי קריוקי</span></div></div>
+    <div class="song-card" onclick="playSong('Qc7_zRjH808',this)"><div class="song-icon">💖</div><div class="song-info"><h3>Cupid - FIFTY FIFTY</h3><p>I'm feeling like I'm a Cupid ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>I gave a second chance to Cupid<br>I believed you, I'm so stupid<br>Let me show you my secret love<br>Is it real? Cupid is so dumb<br><br>I'm so lonely, hold me tightly<br>I want a thrill who will really love me truly<br>No more waiting, I can't wait<br>Not believe you now<br>I'm gonna make it mine<br><br>Love is a light<br>I'ma show my love is right<br>It's not a joke<br>So give it to me right now</p></div></div>
+
+    <div class="song-card" onclick="playSong('UOxkGD8qRB4',this)"><div class="song-icon">🖤</div><div class="song-info"><h3>How You Like That - BLACKPINK</h3><p>Look at you, now look at me ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>Look at you, now look at me<br>How you like that?<br>You gon' like that<br><br>Nolliji mara, I'm a savage<br>Hold up, oh wait<br>Bring out the boss bitch<br><br>How you like that?<br>Ba-ba-ba-ba-ba-dum<br>How you like that?<br>Ba-ba-ba-ba-ba-dum<br><br>Now look at you, now look at me<br>Look at you, now look at me<br>How you like that?</p></div></div>
+
+    <div class="song-card" onclick="playSong('IHNzOHi8sJs',this)"><div class="song-icon">🧨</div><div class="song-info"><h3>Dynamite - BTS</h3><p>Cause I'm in the stars tonight ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>'Cause I-I-I'm in the stars tonight<br>So watch me bring the fire<br>And set the night alight<br><br>Shoes on, get up in the morn'<br>Cup of milk, let's rock and roll<br>King Kong, kick the drum<br>Rolling on like a Rolling Stone<br><br>Dy-na-na-na-na-na-na-na na na<br>Dy-na-na-na-na-na-na-na na na<br>Light it up like dynamite</p></div></div>
+
+    <div class="song-card" onclick="playSong('gdZLi9oWNZg',this)"><div class="song-icon">🕺</div><div class="song-info"><h3>Gangnam Style - PSY</h3><p>Oppan Gangnam Style ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>Oppan Gangnam Style<br>Gangnam Style<br><br>Najene ttasaroun inganjeogin yeoja<br>Keopi hanjanui yeoyureul aneun pumgyeok issneun yeoja<br><br>Eh~ Sexy lady<br>Oppan Gangnam Style<br>Eh eh eh eh eh eh<br><br>Twigimyeon bakkineun yeoja<br>Geu ttaen ttaen ttaen ttwineun yeoja</p></div></div>
+
+    <div class="song-card" onclick="playSong('CXvgkMfnkIM',this)"><div class="song-icon">✨</div><div class="song-info"><h3>OMG - NewJeans</h3><p>Oh my god, oh my god ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>Oh my god, oh my god<br>You make my heart flutter so much<br>Oh my god<br><br>Nunape neol bomyeon<br>Nado moreuge oh my god<br>Bolppami ppalge jineun geon<br>I can't help it, oh my god<br><br>You got me looking at you<br>Oh my, oh my god<br>You got me feeling brand new<br>Oh my, oh my god</p></div></div>
+
+    <div class="song-card" onclick="playSong('pBuZEGYXA6E',this)"><div class="song-icon">🌸</div><div class="song-info"><h3>Flower - JISOO</h3><p>Purple flower blooming ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>Borabit kkochi pimyeon<br>Geuriun neoege dara gallae<br><br>I bloom just for you<br>On and on and on<br>Kkochibiran kkochibiran kkochibiran ge<br>Da pieo<br><br>Like a flower<br>I'm blooming in the sun<br>You're the reason why<br>My petals are undone</p></div></div>
+
+    <div class="song-card" onclick="playSong('dyRsYk0LyA8',this)"><div class="song-icon">🔥</div><div class="song-info"><h3>ANTIFRAGILE - LE SSERAFIM</h3><p>Anti-ti-ti-fragile ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>Anti-ti-ti-fragile, fragile<br>Anti-ti-ti-fragile<br><br>Ganeunghaji anheul geol<br>Haenaego sipeo I'm antifragile<br>Bring it on bring it on bring it<br><br>I'm walking on, on<br>Nae gireul ganda<br>Meomchuji anha<br><br>Anti-ti-ti-fragile, fragile<br>Anti-ti-ti-fragile</p></div></div>
+
+    <div class="song-card" onclick="playSong('ArmDp-zijuc',this)"><div class="song-icon">😊</div><div class="song-info"><h3>Super Shy - NewJeans</h3><p>I'm super shy, super shy ♪</p><span class="song-link">▶ צפייה + מילים</span></div><div class="lyrics-box" style="display:none"><p>I'm super shy, super shy<br>But wait a minute while I<br>Make you mine, make you mine<br><br>Neol bomyeon nunchi eopseo nan<br>Geunyang geunyang geunyang<br>Neomu joha<br><br>I'm super shy, super shy<br>First time I saw your face<br>I couldn't look away<br>Super shy, super shy</p></div></div>
   </div>
 </div>
 
@@ -420,15 +428,19 @@ function showTab(name,btn){
   window.scrollTo({top:200,behavior:'smooth'});
 }
 // ===== KARAOKE =====
-function playSong(videoId){
+function playSong(videoId,card){
   var modal=document.getElementById('videoModal');
   var frame=document.getElementById('videoFrame');
   frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&rel=0';
   modal.classList.add('show');
+  // Toggle lyrics
+  var lyrics=card.querySelector('.lyrics-box');
+  var allLyrics=document.querySelectorAll('.lyrics-box');
+  for(var i=0;i<allLyrics.length;i++){allLyrics[i].style.display='none';}
+  if(lyrics){lyrics.style.display='block';}
 }
 function closeVideo(e){if(e.target===document.getElementById('videoModal'))closeVideoBtn();}
 function closeVideoBtn(){document.getElementById('videoModal').classList.remove('show');document.getElementById('videoFrame').src='';}
-
 // ===== WHEEL =====
 var wheelTasks=[
   '🎤 שירי 10 שניות מ-Dynamite של BTS',
